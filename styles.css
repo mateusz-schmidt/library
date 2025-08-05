@@ -1,0 +1,15 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-size: 1rem;
+  background-color: rgb(78, 75, 75);
+  height: 100vh;  
+}
+
+table {
+  margin: 20px auto;
+}
