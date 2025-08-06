@@ -6,10 +6,21 @@
 
 body {
   font-size: 1rem;
-  background-color: rgb(78, 75, 75);
+  background-color: rgb(35, 37, 41);
   height: 100vh;  
 }
 
 table {
   margin: 20px auto;
+  table-layout: fixed;
+  width: 80%;
+  min-width: 1000px;
+  border-collapse: collapse;
+  border: 1px solid rgb(226, 227, 231);
+  color: rgb(226, 227, 231);;
+}
+
+td, th {
+  text-align: center;
+  border: 1px solid rgb(226, 227, 231);
 }
