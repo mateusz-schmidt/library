@@ -1,28 +1,44 @@
-const myLibrary = [
+let myLibrary = [
   {
     author: `J. R. R. Tolkien`,
     title: `The Lord of the Rings`,
-    status: `❌`,
+    status: `Not read`,
+    id: crypto.randomUUID(),
   },
   {
     author: `George R. R. Martin`,
     title: `A Game of Thrones`,
-    status: `✅`,
+    status: `Read`,
+    id: crypto.randomUUID(),
   },
   {
     author: `Andrzej Sapkowski`,
     title: `The Last Wish`,
-    status: `✅`,
+    status: `Read`,
+    id: crypto.randomUUID(),
   }
 ];
 
 const tbody = document.querySelector(`tbody`);
 
+const dialog = document.querySelector(`dialog`);
+const addButton = document.querySelector(`.add-book`);
+const closeButton = document.querySelector(`.cancel`);
+const confirmButton = document.querySelector(`.confirm`);
+const form = document.querySelector("form");
+
+addButton.addEventListener("click", () => {
+  dialog.showModal();
+});
+
+closeButton.addEventListener("click", () => {
+  dialog.close();
+});
+
 drawTable();
 
-
-
 function drawTable() {
+  tbody.innerHTML = ``;
   for (const book of myLibrary) {
     const trow = document.createElement(`tr`);
     tbody.appendChild(trow);
@@ -30,14 +46,39 @@ function drawTable() {
       const td = document.createElement(`td`);
       td.textContent = book[property];
       trow.appendChild(td);
+      if (property === `id`) {
+        td.textContent = ``;
+        td.classList.add(`delete-cell`);
+        const deleteIcon = document.createElement(`img`);
+        deleteIcon.src = `./images/trash.png`;
+        deleteIcon.classList.add(`delete-icon`);
+        deleteIcon.setAttribute(`data-id`, `${book[property]}`);
+        deleteIcon.addEventListener(`click`, removeBookFromLibrary)
+        td.appendChild(deleteIcon);
+        continue;
+        }
     }
   }
 }
 
-function Book() {
-  // the constructor...
+function Book(author, title, status) {
+  this.author = author;
+  this.title = title;
+  this.status = status;
+  this.id = crypto.randomUUID();
 }
 
-function addBookToLibrary() {
-  
+confirmButton.addEventListener(`click`, addBookToLibrary);
+
+function addBookToLibrary(event) {
+  const keys = [`author`, `title`, `status`];
+  const values = keys.map(key => form.elements[key].value);
+  myLibrary.push(new Book(...values))
+  dialog.close();
+  drawTable();
+}
+
+function removeBookFromLibrary(event) {
+  myLibrary = myLibrary.filter(book => book.id !== event.target.dataset.id);
+  drawTable();
 }

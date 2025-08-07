@@ -6,21 +6,141 @@
 
 body {
   font-size: 1rem;
+  background-color: rgb(35, 37, 41); 
+  font-family: monospace;
+  color: rgb(226, 227, 231);
+}
+
+h1 {
+  margin-top: 20px;
+  margin: 20px auto;
+  width: fit-content;
+}
+
+ul {
+  list-style: none;
+}
+
+.add-book {
+  margin: 0px auto;
+  display: block;
   background-color: rgb(35, 37, 41);
-  height: 100vh;  
+  border: 1px solid rgb(226, 227, 231);
+  color: rgb(226, 227, 231);
+  margin-top: 20px;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 1.2rem;
+}
+
+.add-book:hover {
+  cursor: pointer;
+  background-color: rgb(68, 132, 96);
+  border: 1px solid rgb(68, 132, 96);
 }
 
 table {
   margin: 20px auto;
-  table-layout: fixed;
-  width: 80%;
-  min-width: 1000px;
   border-collapse: collapse;
-  border: 1px solid rgb(226, 227, 231);
-  color: rgb(226, 227, 231);;
 }
 
 td, th {
   text-align: center;
   border: 1px solid rgb(226, 227, 231);
+  padding: 5px;
+
+}
+
+dialog {
+  margin: 20px auto;
+  background-color: rgb(35, 37, 41);
+  min-width: 500px;
+  color: rgb(226, 227, 231);
+  border: 1px solid rgb(226, 227, 231);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+label {
+  display: inline-block;
+  width: 100px;
+}
+
+dialog ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+}
+
+dialog button {
+  width: 100px;
+  background-color: rgb(35, 37, 41);
+  border: 1px solid rgb(226, 227, 231);
+  color: rgb(226, 227, 231);
+  gap: 5px;
+  padding: 5px 0;
+  border-radius: 10px;
+}
+
+.confirm:hover {
+  cursor: pointer;
+  background-color: rgb(68, 132, 96);
+  border: 1px solid rgb(68, 132, 96);
+}
+
+.cancel:hover {
+  cursor: pointer;
+  background-color: #e3796a;
+  border: 1px solid #e3796a;
+}
+
+input, select {
+  width: 300px;
+  outline: none;
+  background-color: rgb(35, 37, 41);
+  border: 1px solid rgb(226, 227, 231);
+  color: rgb(226, 227, 231);
+  padding: 5px;
+  border-radius: 10px;
+  height: 30px;
+}
+
+select:hover {
+  cursor: pointer;
+}
+
+.delete-cell {
+  border: none;
+  text-align: left;
+  max-width: fit-content;
+  display: inline-block;
+  width: 0;
+  padding: 0;
+}
+
+.delete-icon {
+  height: 36px;
+  opacity: 0;
+}
+
+tr:hover .delete-icon,
+.delete-icon:hover {
+  opacity: 1;
+  cursor: pointer;
+}
+
+.status-cell:hover {
+  cursor: pointer;
 }

@@ -4,11 +4,39 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Library</title>
+  <link rel="icon" href="./images/book-favicon.png">
   <link rel="stylesheet" href="./styles.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <table>
+    <h1>Your book library</h1>
+    <button class="add-book">Click here to add a book</button>
+    <dialog>
+      <form>
+        <ul>
+          <li>
+            <label for="author">Author</label>
+            <input type="text" id="author" name="author">
+          </li>
+          <li>
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title">
+          </li>
+          <li>
+            <label for="status">Status</label>
+            <select name="status" id="status">
+              <option value="Read">Read</option>
+              <option value="Not read">Not read</option>
+            </select>
+          </li>
+        </ul>
+        <div class="buttons">
+          <button class="cancel" type="reset">Cancel</button>
+          <button class="confirm" type="reset">Add</button>
+        </div>
+      </form>
+    </dialog>
     <thead>
       <tr>
         <th scope="col">Author</th>
@@ -20,5 +48,6 @@
       
     </tbody>
   </table>
+  
 </body>
 </html>
